@@ -10,7 +10,13 @@ module Mutations
     def resolve(id:)
       product = ProductService.find_product_by_id(id)
 
-      ProductGraphqlService.destroy_product(product)
+      deleted, product, errors = ProductService.destroy_product(product)
+
+      if deleted
+        { product: product, errors: [] }
+      else
+        { product: nil, errors: product.errors.full_messages }
+      end
     end
   end
 end

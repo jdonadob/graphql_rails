@@ -8,8 +8,8 @@ module Mutations
     field :product, Types::ProductType, null: true
     field :errors, [String], null: false
 
-    def resolve(name:, price:, description:)
-      created, product = ProductGraphqlService.create_product(name:, description:, price:)
+    def resolve(**attributes)
+      created, product = ProductService.create_product(attributes)
       if created
         { product: product, errors: [] }
       else

@@ -18,6 +18,10 @@ class ProductService
   end
 
   def self.destroy_product(product)
-    product.destroy!
+    if product.destroy
+      [true, product, []]
+    else
+      [false, nil, product.errors.full_messages]
+    end
   end
 end
